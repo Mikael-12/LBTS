@@ -2,4 +2,8 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="button_gradient_start">#2563EB</color>
+    <color name="button_gradient_end">#9333EA</color>
+
+
 </resources>
