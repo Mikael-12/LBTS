@@ -79,14 +79,15 @@
                 android:padding="24dp">
 
                 <!-- welcome -->
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Welcome Back! 👋"
-                    android:textSize="24sp"
+                    android:layout_marginBottom="8dp"
+                    android:text="Welcome Back!"
                     android:textColor="#1F2937"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="8dp" />
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -129,8 +130,8 @@
                         android:id="@+id/StudnoInput"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="student@example.com"
-                        android:inputType="textEmailAddress"
+                        android:hint="Enter Student ID"
+                        android:inputType="number"
                         android:maxLength="15"
                         android:paddingTop="16dp"
                         android:paddingBottom="16dp"

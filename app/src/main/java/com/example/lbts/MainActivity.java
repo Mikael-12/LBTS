@@ -165,12 +165,12 @@ public class MainActivity extends AppCompatActivity {
         boolean loginSuccess = false;
 
         // ADMIN ACCOUNT
-        if (StudNo.equals("admin001") && password.equals("admin123")) {
+        if (StudNo.equals("123456798") && password.equals("admin123")) {
             role = "admin";
             loginSuccess = true;
         }
         // STAFF ACCOUNT
-        else if (StudNo.equals("staff001") && password.equals("staff123")) {
+        else if (StudNo.equals("001122334455") && password.equals("staff123")) {
             role = "staff";
             loginSuccess = true;
         }

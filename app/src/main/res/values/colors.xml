@@ -4,6 +4,9 @@
     <color name="white">#FFFFFFFF</color>
     <color name="button_gradient_start">#2563EB</color>
     <color name="button_gradient_end">#9333EA</color>
-
+    <color name="admincolor">#F3F4F6</color>
+    <color name="dark">#2C3E50</color>
+    <color name="selected">#3B82F6</color>
+    <color name="rejected">#FF0000</color>
 
 </resources>
