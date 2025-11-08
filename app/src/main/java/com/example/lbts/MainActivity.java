@@ -1,10 +1,9 @@
 package com.example.lbts;
 
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.TextView;
@@ -61,43 +60,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setupListeners() {
-        //studentid validation
-        StudNoInput.addTextChangedListener(new TextWatcher() {
-
-            @Override
-            public void afterTextChanged(Editable s) {
-                validateStudNo();
-            }
-
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-            }
-        });
-
-        //password validation textchange
-        passwordInput.addTextChangedListener(new TextWatcher() {
-
-
-            @Override
-            public void afterTextChanged(Editable s) {
-                validatePassword();
-            }
-
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-            }
-        });
-
         //Sign in button
         signInBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -107,10 +69,13 @@ public class MainActivity extends AppCompatActivity {
         });
 
         //Create an account
+        //wala pa redirection
+        //wala pa intent
         createAccountBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(MainActivity.this, "Navigate to Sign up", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(MainActivity.this, signup.class);
+                startActivity(intent);
             }
         });
 
@@ -123,7 +88,7 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    private boolean validateStudNo() {
+    /*private boolean validateStudNo() {
         String StudNo = StudNoInput.getText().toString().trim();
 
         if (StudNo.isEmpty()) {
@@ -148,53 +113,114 @@ public class MainActivity extends AppCompatActivity {
         } else
             passwordInputLayout.setError(null);
         return true;
+    }*/ //other version of validation
+    private boolean validateInputs() {
+        String StudNo = StudNoInput.getText().toString().trim();
+        String password = passwordInput.getText().toString().trim();
+        boolean isValid = true;
+
+        // Check if Student ID is empty
+        if (StudNo.isEmpty()) {
+            StudNoInputLayout.setError("Student ID is required");
+            isValid = false;
+        } else {
+            StudNoInputLayout.setError(null);
+        }
+
+        // Check if Password is empty
+        if (password.isEmpty()) {
+            passwordInputLayout.setError("Password is required");
+            isValid = false;
+        } else {
+            passwordInputLayout.setError(null);
+        }
+
+        return isValid;
     }
 
-    private boolean handleSignin() {
-        boolean isStudNoValid = validateStudNo();
-        boolean isPasswordValid = validatePassword();
-
-        if (isStudNoValid && isPasswordValid) {
-
-            //show loading state
-            signInBtn.setEnabled(true);
-            signInBtn.setText("Signing In....");
-
-            final String StudNo = StudNoInput.getText().toString().trim();
-            final String password = passwordInput.getText().toString().trim();
-            final boolean remember = rememberMe.isChecked();
-
-
-            new Handler().postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    //hide loading state
-                    performLogin(StudNo, password, remember);
-                }
-            }, 2000);
-            return true;
+    private void handleSignin() {
+        if (!validateInputs()) {
+            return; // Stop if validation fails
         }
-        return false;
+        signInBtn.setEnabled(false);
+        signInBtn.setText("Signing In...");
+
+        final String StudNo = StudNoInput.getText().toString().trim();
+        final String password = passwordInput.getText().toString().trim();
+        final boolean remember = rememberMe.isChecked();
+
+        // Simulate API call with delay
+
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                performLogin(StudNo, password, remember);
+            }
+        }, 1500);
     }
 
     private void performLogin(String StudNo, String password, boolean remember) {
-        //SAMPLE DATA
-        if (StudNo.equals("2023400329") && password.equals("pogi1234")) {
-            Toast.makeText(this, "Login Successful", Toast.LENGTH_SHORT).show();
+        // SAMPLE ACCOUNTS FOR DIFFERENT ROLES
+        String role = "";
+        boolean loginSuccess = false;
 
-            if (remember) {
-                saveCredentials(StudNo);
-            }
-        } else {
-            Toast.makeText(this, "Invalid Student ID or Password", Toast.LENGTH_SHORT).show();
+        // ADMIN ACCOUNT
+        if (StudNo.equals("admin001") && password.equals("admin123")) {
+            role = "admin";
+            loginSuccess = true;
         }
+        // STAFF ACCOUNT
+        else if (StudNo.equals("staff001") && password.equals("staff123")) {
+            role = "staff";
+            loginSuccess = true;
+        }
+        // STUDENT ACCOUNT
+        else if (StudNo.equals("2023400329") && password.equals("pogi1234")) {
+            role = "student";
+            loginSuccess = true;
+        }
+        if (loginSuccess) {
+            Toast.makeText(this, "Login Successful! Welcome " + role.toUpperCase(), Toast.LENGTH_SHORT).show();
 
-        signInBtn.setEnabled(true);
-        signInBtn.setText("Sign In");
+            // Save credentials if remember me is checked
+            if (remember) {
+                saveCredentials(StudNo, role);
+            }
+            Intent intent;
+            //wala pa direction nang intent
+            //gagawa palang nang intent
+            switch (role) {
+                case "admin":
+                    intent = new Intent(MainActivity.this, admin.class);
+                    break;
+                case "staff":
+                    intent = new Intent(MainActivity.this, staff.class);
+                    break;
+                case "student":
+                    intent = new Intent(MainActivity.this, student.class);
+                    break;
+                default:
+                    intent = new Intent(MainActivity.this, student.class);
+                    break;
+            }
+
+            intent.putExtra("user_id", StudNo);
+            intent.putExtra("role", role);
+            startActivity(intent);
+            finish(); // Close login activity
+
+        } else {
+            Toast.makeText(this, "Invalid ID or Password", Toast.LENGTH_SHORT).show();
+
+            // Reset button state
+            signInBtn.setEnabled(true);
+            signInBtn.setText("Sign In");
+        }
     }
 
+
     //store the credentials
-    private void saveCredentials(String StudID) {
+    private void saveCredentials(String StudID, String role) {
         SharedPreferences sharedPreferences = getSharedPreferences("LBTS_PREFS", MODE_PRIVATE);
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putString("saved_student_id", StudID);
