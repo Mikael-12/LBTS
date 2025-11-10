@@ -187,8 +187,7 @@ public class MainActivity extends AppCompatActivity {
                 saveCredentials(StudNo, role);
             }
             Intent intent;
-            //wala pa direction nang intent
-            //gagawa palang nang intent
+            // Navigate to the appropriate activity based on the role
             switch (role) {
                 case "admin":
                     intent = new Intent(MainActivity.this, admin.class);

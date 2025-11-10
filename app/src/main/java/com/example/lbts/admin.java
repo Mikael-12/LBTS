@@ -138,7 +138,7 @@ public class admin extends AppCompatActivity {
                 Intent intent = new Intent(admin.this,
                         request.class);
                 startActivity(intent);
-                overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+                overridePendingTransition(0, 0);
                 finish();
             }
         });
@@ -149,7 +149,7 @@ public class admin extends AppCompatActivity {
                 Intent intent = new Intent(admin.this,
                         ActivityLogActivity.class);
                 startActivity(intent);
-                overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+                overridePendingTransition(0, 0);
                 finish();
             }
         });
@@ -190,7 +190,7 @@ public class admin extends AppCompatActivity {
                 // Simply call the new dialog method
                 showLogoutConfirmationDialog();
 
-                overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+                overridePendingTransition(0, 0);
             }
         });
     }
