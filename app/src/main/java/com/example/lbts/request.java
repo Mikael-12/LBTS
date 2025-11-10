@@ -189,9 +189,9 @@ public class request extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 // Navigate to Activity Log
-                Intent intent = new Intent(request.this, admin.class);
+                Intent intent = new Intent(request.this, ActivityLogActivity.class);
                 startActivity(intent);
-                overridePendingTransition(0, 0);
+                overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
                 finish();
             }
         });

@@ -10,6 +10,7 @@ import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
@@ -41,7 +42,7 @@ public class admin extends AppCompatActivity {
 
         initViews();
         setupListeners();
-        setupBackPressedHandler();
+        setupOnBackPressed();
         loadData();
 
     }
@@ -135,8 +136,9 @@ public class admin extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(admin.this,
-                        admin.class);
+                        request.class);
                 startActivity(intent);
+                overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
                 finish();
             }
         });
@@ -145,8 +147,9 @@ public class admin extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(admin.this,
-                        admin.class);
+                        ActivityLogActivity.class);
                 startActivity(intent);
+                overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
                 finish();
             }
         });
@@ -154,38 +157,51 @@ public class admin extends AppCompatActivity {
         navLogout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                logout();
+                // Instead of logging out directly, show the confirmation dialog
+                showLogoutConfirmationDialog();
             }
         });
+
     }
 
-    private void logout() {
-        // Clear saved credentials
-        getSharedPreferences("LBTS_PREFS", MODE_PRIVATE)
-                .edit()
-                .clear()
-                .apply();
 
-        // Navigate back to login
-        Intent intent = new Intent(admin.this, MainActivity.class);
-        startActivity(intent);
-        finish();
-
-        Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
+    private void showLogoutConfirmationDialog() {
+        new AlertDialog.Builder(admin.this)
+                .setTitle("Confirm Logout")
+                .setMessage("Are you sure you want to log out?")
+                .setPositiveButton("Logout", (dialog, which) -> {
+                    // This is the actual logout logic
+                    clearCredentials();
+                    Intent intent = new Intent(admin.this, MainActivity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    finish();
+                })
+                .setNegativeButton("Cancel", (dialog, which) -> {
+                    dialog.dismiss();
+                })
+                .show();
     }
 
-    private void setupBackPressedHandler() {
-        // The new, recommended way to handle back presses
+    private void setupOnBackPressed() {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                // Your custom logic here. For now, we just want the default behavior.
+                // Simply call the new dialog method
+                showLogoutConfirmationDialog();
 
-                // To perform the default action (finishing the activity),
-                // we first disable this callback to prevent a loop, then call the dispatcher again.
-                setEnabled(false);
-                getOnBackPressedDispatcher().onBackPressed();
+                overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
             }
         });
     }
+
+    private void clearCredentials() {
+        android.content.SharedPreferences sharedPreferences = getSharedPreferences("LBTS_PREFS", MODE_PRIVATE);
+        android.content.SharedPreferences.Editor editor = sharedPreferences.edit();
+        editor.remove("saved_student_id");
+        editor.remove("remember_me");
+        editor.apply();
+    }
+
+
 }

@@ -4,7 +4,7 @@
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    android:background="@color/admincolor">
+    android:background="@color/white">
     <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
@@ -88,7 +88,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="16dp">
+                        android:padding="16dp"
+                        android:background="@color/admincolor">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -121,7 +122,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="16dp">
+                        android:padding="16dp"
+                        android:background="@color/admincolor">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -154,7 +156,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="16dp">
+                        android:padding="16dp"
+                        android:background="@color/admincolor">
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -187,7 +190,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="16dp"
+                    android:background="@color/admincolor">
 
                     <!-- Header with Add Button -->
                     <LinearLayout
